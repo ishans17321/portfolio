@@ -69,7 +69,7 @@ jobs:
       - name: Execute notebook conversion script
         run: |
           source venv/bin/activate  # Activate virtual environment
-          python scripts/convert_notebooks.py  # Run notebook conversion
+          PYTHONPATH="$GITHUB_WORKSPACE" python scripts/convert_notebooks.py  # Workers need the repository root to import scripts
           
       - name: Execute DOCX conversion script
         run: |
